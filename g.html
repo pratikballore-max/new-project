@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your photos</title><meta name="theme-color" content="#0f1b3d">
+<style>
+:root{color-scheme:light dark;--bg:#f3f4fb;--cd:#fff;--tx:#141b3a;--pu:#7c3aed}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1024;--cd:#141c3b;--tx:#eef0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,sans-serif}
+header{background:#0f1b3d;color:#fff;padding:24px 16px;text-align:center}header b{display:block;font-size:1.3rem}header small{color:#c8c2f0}
+main{max-width:1000px;margin:0 auto;padding:16px}.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gr div{background:var(--cd);border-radius:12px;overflow:hidden}.gr img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.gr a{display:block;text-align:center;padding:10px;color:var(--pu);font-weight:700;text-decoration:none}
+</style></head><body>
+<header><b id="s">Your photos</b><small id="c"></small></header>
+<main><p id="m">Loading your photos…</p><div class="gr" id="g"></div></main>
+<script>
+fetch('/api/g/'+location.pathname.split('/').pop()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+document.title=d.studio;s.textContent=d.studio;c.textContent=d.customer?`${d.event} · ${d.customer}`:d.event;
+m.textContent=d.photos.length?`${d.photos.length} photos. Tap Download to save a photo.`:'Your photos are not ready yet. Please check again soon.';
+g.innerHTML=d.photos.map(p=>`<div><img loading="lazy" src="${p.url}" alt=""><a href="${p.url}" download="${p.name||'photo.jpg'}">Download</a></div>`).join('')
+}).catch(()=>{m.textContent='This link is not valid. Please ask the studio for a new one.'});
+</script></body></html>

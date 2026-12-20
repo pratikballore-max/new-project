@@ -1,0 +1,1 @@
+{"name":"pratik-photo-studio","version":"1.0.0","private":true,"scripts":{"start":"node server.js"},"engines":{"node":">=18"},"dependencies":{"express":"^5.1.0","multer":"^2.0.1","pg":"^8.13.0"}}

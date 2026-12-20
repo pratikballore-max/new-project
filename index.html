@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pratik Photo Studio</title>
+<meta name="claude:search" content="A studio management app for photographers. Track customers, bookings, albums with automatic photo counts, payments, invoices, expenses, enquiries, deliveries and reports on a navy, white and purple dashboard. Works on phones and desktops with light and dark modes. Similar to a CRM or booking tool for photography studios.">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg"><meta name="theme-color" content="#0f1b3d"><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#f3f4fb;--cd:#fff;--tx:#141b3a;--mu:#66708f;--bd:#e0e3f1;--nv:#0f1b3d;--pu:#7c3aed;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1024;--cd:#141c3b;--tx:#eef0ff;--mu:#9aa4cc;--bd:#283261;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1024;--cd:#141c3b;--tx:#eef0ff;--mu:#9aa4cc;--bd:#283261;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.side{position:fixed;top:0;bottom:0;left:0;width:230px;background:var(--nv);padding:16px 10px;overflow-y:auto;z-index:5;display:flex;flex-direction:column;gap:2px}
+.br{display:flex;gap:10px;align-items:center;color:#fff;padding:4px 8px 16px;font-size:1.6rem}
+.br b{display:block;font-size:1rem}.br small{display:block;color:#b9b2e8;font-size:.7rem;line-height:1.2}
+.side button{display:flex;gap:10px;align-items:center;background:none;border:0;color:#c9cdf0;padding:11px 12px;border-radius:12px;font:inherit;font-size:.95rem;cursor:pointer;text-align:left}
+.side button.on{background:var(--pu);color:#fff;font-weight:600}
+main{margin-left:230px;padding:24px 28px 40px;max-width:1100px}
+h2{margin:0 0 16px;font-size:1.6rem;color:var(--tx)}h3{margin:20px 0 10px;font-size:1.05rem}
+.mu{color:var(--mu)}small{color:var(--mu)}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:12px}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.gr .cd{margin:0}.cd b{display:block;font-size:1.6rem}.cd>span{font-size:1.3rem}.cd small{display:block}
+.row{display:flex;gap:12px;align-items:center}.row div{flex:1}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.bt{background:var(--pu);color:#fff;border:1px solid var(--pu);border-radius:12px;padding:13px 18px;min-height:48px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;text-align:center;display:inline-block}
+.bt.g{background:none;color:var(--tx);border-color:var(--bd);text-transform:capitalize}.bt.sm{padding:6px 12px;min-height:0;font-size:.85rem}
+.bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}.bar .in{flex:1;min-width:160px}
+.in,select,label input{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+label{display:block;margin:10px 0;font-size:.85rem;color:var(--mu)}label input,label select{margin-top:4px}
+.tw{overflow-x:auto;background:var(--cd);border:1px solid var(--bd);border-radius:16px}
+table{width:100%;border-collapse:collapse}th,td{padding:11px 14px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--bd);font-size:.9rem}
+th{color:var(--mu);font-weight:600;font-size:.78rem}tr:last-child td{border:0}td a{color:var(--pu);text-decoration:none;font-weight:600}
+.ib{background:none;border:0;cursor:pointer;font-size:1rem;padding:6px;color:var(--tx)}
+.b{font-style:normal;background:rgba(124,58,237,.15);color:var(--pu);padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:600}
+.ch{display:flex;gap:10px;height:150px;margin-top:12px}.ch>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.ch i{width:100%;max-width:48px;min-height:3px;background:var(--pu);border-radius:8px 8px 0 0}
+.ov{position:fixed;inset:0;background:rgba(5,10,30,.6);display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.md{background:var(--cd);border-radius:18px;padding:20px;width:min(480px,100%);max-height:92vh;overflow:auto}.md h3{margin-top:0}
+.ac{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+@media(max-width:800px){
+.side{top:auto;width:auto;right:0;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:0}
+.br{display:none}.side button{flex:0 0 auto;flex-direction:column;gap:2px;min-width:72px;padding:8px 6px;font-size:.7rem;text-align:center}
+main{margin:0;padding:18px 14px 110px}h2{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const K='pps-v1',$=s=>document.querySelector(s);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const today=dt(0),R=n=>'₹'+(+n||0).toLocaleString('en-IN');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,8),sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
+const T=[['dash','📊','Dashboard'],['customers','👥','Customers'],['shoots','📷','Photoshoots'],['albums','🖼️','Photo Gallery'],['sales','🧾','Sales & Orders'],['payments','💳','Payments'],['deliv','📦','Photo Delivery'],['enq','💬','Enquiries'],['exp','💸','Expenses'],['reports','📈','Reports'],['staff','🧑‍💼','Staff'],['cal','📅','Calendar'],['notif','🔔','Notifications'],['set','⚙️','Settings']];
+const seed=()=>({name:'Pratik Photo Studio',
+staff:[{id:'s1',name:'Pratik',role:'Photographer',phone:'9800000001'},{id:'s2',name:'Amit',role:'Editor',phone:'9800000002'}],
+customers:[{id:'c1',name:'Rohan Patil',phone:'9811111111',wa:'9811111111',email:'rohan@example.com',addr:'Sample address',dob:'1992-12-24'},{id:'c2',name:'Sneha Kulkarni',phone:'9822222222',wa:'',email:'',addr:'',dob:''},{id:'c3',name:'Aarav Deshmukh',phone:'9833333333',wa:'',email:'',addr:'',dob:''}],
+shoots:[{id:'h1',no:1,cust:'c1',event:'Wedding',date:dt(-20),loc:'Garden Resort',ph:'s1',price:35000,adv:10000,status:'Editing'},{id:'h2',no:2,cust:'c2',event:'Birthday',date:dt(-5),loc:'Main Hall',ph:'s1',price:6000,adv:2000,status:'Shot'},{id:'h3',no:3,cust:'c3',event:'Portrait',date:dt(6),loc:'Studio',ph:'s1',price:4000,adv:1000,status:'Booked'}],
+payments:[{id:'p1',shoot:'h1',amt:20000,mode:'UPI',date:dt(-12),note:'Second instalment'},{id:'p2',shoot:'h2',amt:2000,mode:'Cash',date:dt(-4),note:''}],
+albums:[{id:'a1',cust:'c1',name:'Wedding album',photos:1850,sel:400,edited:250,deliv:0},{id:'a2',cust:'c2',name:'Birthday party',photos:320,sel:80,edited:80,deliv:0}],
+enq:[{id:'e1',name:'Meera Joshi',phone:'9844444444',intr:'Pre-wedding',status:'Follow-up',next:dt(-1),note:'Asked for package rates'},{id:'e2',name:'Kunal Shah',phone:'9855555555',intr:'Baby shoot',status:'New',next:dt(3),note:''}],
+exp:[{id:'x1',cat:'Equipment',amt:12000,date:dt(-10),note:'New lens'},{id:'x2',cat:'Rent',amt:8000,date:dt(-3),note:'Studio rent'}]});
+let db={name:'Pratik Photo Studio',staff:[],customers:[],shoots:[],payments:[],albums:[],enq:[],exp:[]};
+let st={tab:'dash',q:'',m:'',del:'',cf:0};
+const save=()=>{};const tk=()=>{try{return localStorage.getItem(K+'k')||''}catch(e){return''}};
+async function api(p,o={}){const h={};if(o.body&&!(o.body instanceof FormData)){h['Content-Type']='application/json';o={...o,body:JSON.stringify(o.body)}}h.Authorization='Bearer '+tk();const r=await fetch(p,{...o,headers:h});if(r.status==401){login();throw 0}if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'Error');return r.json()}
+const put=(k,r)=>api('/api/'+k+'/'+r.id,{method:'PUT',body:r}).catch(e=>e&&alert('Could not save: '+e.message));
+function theme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem(K+'t',t)}catch(e){}}
+try{const t=localStorage.getItem(K+'t');if(t)theme(t)}catch(e){}
+const nm=(c,id)=>(db[c].find(x=>x.id==id)||{}).name||'—',C=id=>nm('customers',id);
+const lb={customers:r=>r.name,staff:r=>r.name,shoots:r=>`${C(r.cust)} · ${r.event} · ${r.date}`};
+const paidS=s=>(+s.adv||0)+sum(db.payments.filter(p=>p.shoot==s.id),p=>p.amt),balS=s=>(+s.price||0)-paidS(s);
+const mine=c=>db.shoots.filter(s=>s.cust==c),iv=s=>'INV-'+String(s.no||0).padStart(3,'0');
+const wn=p=>{p=String(p||'').replace(/\D/g,'');return p.length==10?'91'+p:p};
+const ph=id=>{const c=db.customers.find(x=>x.id==id)||{};return wn(c.wa||c.phone)};
+const wa=(id,t)=>`https://wa.me/${ph(id)}?text=${encodeURIComponent(t)}`;
+const E={
+customers:{t:'Customer',f:[['name','Name'],['phone','Mobile','tel'],['wa','WhatsApp','tel'],['email','Email','email'],['addr','Address'],['dob','Birthday','date']]},
+shoots:{t:'Photoshoot',f:[['cust','Customer','sel:customers'],['event','Event','opt:Wedding,Birthday,Event,Portrait'],['date','Date','date'],['loc','Location'],['ph','Photographer','sel:staff'],['want','Photos wanted','number'],['price','Package price (₹)','number'],['adv','Advance (₹)','number'],['status','Status','opt:Booked,Shot,Editing,Delivered']]},
+albums:{t:'Album',f:[['cust','Customer','sel:customers'],['name','Album name'],['photos','Photos (auto count)','files'],['sel','Selected','number'],['edited','Edited','number'],['deliv','Delivered','number']]},
+payments:{t:'Payment',f:[['shoot','Photoshoot','sel:shoots'],['amt','Amount (₹)','number'],['mode','Mode','opt:Cash,UPI,Bank'],['date','Date','date'],['note','Note']]},
+enq:{t:'Enquiry',f:[['name','Name'],['phone','Mobile','tel'],['intr','Interested in'],['status','Status','opt:New,Follow-up,Booked,Lost'],['next','Follow-up date','date'],['note','Note']]},
+exp:{t:'Expense',f:[['cat','Category','opt:Equipment,Rent,Salary,Travel,Other'],['amt','Amount (₹)','number'],['date','Date','date'],['note','Note']]},
+staff:{t:'Staff member',f:[['name','Name'],['role','Role','opt:Photographer,Editor,Assistant'],['phone','Mobile','tel']]}};
+const call=p=>`<a href="tel:${esc(p)}">📞</a> <a target="_blank" href="https://wa.me/${wn(p)}">💬</a>`;
+const X={customers:[['Spent',r=>R(sum(mine(r.id),s=>s.price))],['Pending',r=>R(sum(mine(r.id),balS))],['Contact',r=>call(r.wa||r.phone)]],
+shoots:[['Balance',r=>R(balS(r))],['Invoice',r=>`<button class="ib" onclick="inv('${r.id}')">🧾</button>`]],
+enq:[['Contact',r=>call(r.phone)]],staff:[['Contact',r=>call(r.phone)]]};
+const show=([n,l,t],v)=>{if(/^sel:/.test(t||'')){const c=t.slice(4),r=db[c].find(x=>x.id==v);return r?lb[c](r):'—'}return /₹/.test(l)?R(v):v??''};
+const cell=(f,r)=>{const v=show(f,r[f[0]]);return f[0]=='status'?`<i class="b">${esc(v)}</i>`:esc(v)};
+function tbl(k){const e=E[k],q=st.q.toLowerCase(),x=X[k]||[];
+const rs=db[k].filter(r=>!q||e.f.map(f=>show(f,r[f[0]])).join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+if(!rs.length)return'<p class="mu" style="padding:16px">Nothing here yet. Tap Add to create the first one.</p>';
+return`<table><tr>${e.f.map(f=>`<th>${f[1].replace(' (₹)','').replace(' (auto count)','')}</th>`).join('')}${x.map(c=>`<th>${c[0]}</th>`).join('')}<th></th></tr>${rs.map(r=>`<tr>${e.f.map(f=>`<td>${cell(f,r)}</td>`).join('')}${x.map(c=>`<td>${c[1](r)}</td>`).join('')}<td><button class="ib" onclick="op('${k}','${r.id}')">✏️</button><button class="ib" onclick="dl('${k}','${r.id}')">${st.del==r.id?'Sure?':'🗑️'}</button></td></tr>`).join('')}</table>`}
+const crud=k=>`<div class="bar"><input class="in" placeholder="Search…" value="${esc(st.q)}" oninput="st.q=this.value;$('#lst').innerHTML=tbl('${k}')"><button class="bt" onclick="op('${k}')">+ Add ${E[k].t}</button></div><div id="lst" class="tw">${tbl(k)}</div>`;
+const mon=m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleString('en',{month:'short'});
+const V={};
+V.dash=()=>{const cards=[['Total Sales',R(sum(db.shoots,s=>s.price)),'💰'],['Customers',db.customers.length,'👥'],['Photoshoots',db.shoots.length,'📷'],['Photos Clicked',(sum(db.albums,a=>a.photos)+sum(db.shoots,s=>s.n)).toLocaleString('en-IN'),'🖼️'],['Pending Payments',R(sum(db.shoots,balS)),'⏳'],['Pending Deliveries',db.shoots.filter(s=>/Shot|Editing/.test(s.status)).length,'📦']];
+const mo=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return ymd(d).slice(0,7)});
+const v=mo.map(m=>sum(db.shoots.filter(s=>(s.date||'').startsWith(m)),s=>s.price)),mx=Math.max(...v,1);
+return`<p class="mu">Business overview · Sample data, saved in this browser</p><div class="gr">${cards.map(c=>`<div class="cd"><span>${c[2]}</span><small>${c[0]}</small><b>${c[1]}</b></div>`).join('')}</div>
+<h3>Quick actions</h3><div class="qa">${[['Add Customer','customers'],['New Booking','shoots'],['Upload Photos','albums'],['Add Payment','payments']].map(a=>`<button class="bt" onclick="op('${a[1]}')">${a[0]}</button>`).join('')}</div>
+<div class="cd"><small>Sales in the last 6 months. Profit so far: <b style="display:inline;font-size:1rem">${R(sum(db.shoots,s=>s.price)-sum(db.exp,x=>x.amt))}</b></small><div class="ch">${v.map((n,i)=>`<div><i style="height:${n/mx*85}%"></i><small>${mon(mo[i])}</small></div>`).join('')}</div></div>`};
+V.sales=()=>`<div class="tw"><table><tr><th>Invoice</th><th>Customer</th><th>Event</th><th>Price</th><th>Paid</th><th>Balance</th><th></th></tr>${db.shoots.map(s=>`<tr><td>${iv(s)}</td><td>${esc(C(s.cust))}</td><td>${esc(s.event)}</td><td>${R(s.price)}</td><td>${R(paidS(s))}</td><td>${R(balS(s))}</td><td><button class="ib" onclick="inv('${s.id}')">🧾</button></td></tr>`).join('')}</table></div>`;
+V.deliv=()=>{const p=db.shoots.filter(s=>/Shot|Editing/.test(s.status));return`<p class="mu">${p.length} pending · ${db.shoots.filter(s=>s.status=='Delivered').length} delivered</p><div class="tw"><table><tr><th>Customer</th><th>Event</th><th>Status</th><th></th></tr>${p.map(s=>`<tr><td>${esc(C(s.cust))}</td><td>${esc(s.event)}</td><td><i class="b">${esc(s.status)}</i></td><td><a target="_blank" href="${esc(wa(s.cust,`Hi ${C(s.cust)}, your photos from ${db.name} are ready!`))}">💬 Notify</a> <button class="bt sm" onclick="dv('${s.id}')">Mark delivered</button></td></tr>`).join('')||'<tr><td>All photos are delivered.</td></tr>'}</table></div>`};
+V.cal=()=>{const u=db.shoots.filter(s=>s.date>=today).sort((a,b)=>a.date.localeCompare(b.date));return u.length?u.map(s=>`<div class="cd"><small>${esc(s.date)}</small><b style="font-size:1.1rem">${esc(s.event)} for ${esc(C(s.cust))}</b><small>${esc(s.loc)} · ${esc(nm('staff',s.ph))}</small></div>`).join(''):'<p class="mu">No upcoming shoots. Add a booking to see it here.</p>'};
+V.notif=()=>{const n=[];
+db.customers.forEach(c=>{const b=sum(mine(c.id),balS);if(b>0)n.push(['💳',`${c.name} has ${R(b)} pending`,wa(c.id,`Hi ${c.name}, a gentle reminder: ${R(b)} is pending with ${db.name}. Thank you!`),'Remind'])});
+db.shoots.filter(s=>s.date>=today&&s.date<=dt(7)).forEach(s=>n.push(['📷',`${s.event} shoot for ${C(s.cust)} on ${s.date}`]));
+db.enq.filter(e=>e.next&&e.next<=today&&/New|Follow/.test(e.status)).forEach(e=>n.push(['💬',`Follow up with ${e.name} about ${e.intr}`,'tel:'+e.phone,'Call']));
+db.customers.filter(c=>c.dob).forEach(c=>{const b=new Date(new Date().getFullYear(),+c.dob.slice(5,7)-1,+c.dob.slice(8)),k=Math.round((b-new Date(today+'T00:00'))/864e5);if(k>=0&&k<=7)n.push(['🎂',`${c.name}’s birthday ${k?'is in '+k+' days':'is today'}`])});
+return n.length?n.map(x=>`<div class="cd row"><span>${x[0]}</span><div>${esc(x[1])}</div>${x[2]?`<a class="bt sm" target="_blank" href="${esc(x[2])}">${x[3]}</a>`:''}</div>`).join(''):'<p class="mu">You are all caught up.</p>'};
+const rp=n=>{const ks=[...new Set([...db.shoots,...db.exp].map(r=>(r.date||'').slice(0,n)).filter(Boolean))].sort().reverse();
+const row=k=>{const s=sum(db.shoots.filter(r=>(r.date||'').startsWith(k)),r=>r.price),e=sum(db.exp.filter(r=>(r.date||'').startsWith(k)),r=>r.amt);return`<tr><td>${k}</td><td>${R(s)}</td><td>${R(e)}</td><td>${R(s-e)}</td></tr>`};
+return`<table><tr><th>${n==4?'Year':'Month'}</th><th>Sales</th><th>Expenses</th><th>Profit</th></tr>${ks.map(row).join('')}</table>`};
+V.reports=()=>`<div class="gr">${[['Customers',db.customers.length],['Photos',(sum(db.albums,a=>a.photos)+sum(db.shoots,s=>s.n)).toLocaleString('en-IN')],['Received',R(sum(db.shoots,paidS))],['Expenses',R(sum(db.exp,x=>x.amt))]].map(c=>`<div class="cd"><small>${c[0]}</small><b>${c[1]}</b></div>`).join('')}</div><h3>Monthly</h3><div class="tw">${rp(7)}</div><h3>Yearly</h3><div class="tw">${rp(4)}</div>`;
+V.set=()=>`<div class="cd"><label>Studio name<input value="${esc(db.name)}" onchange="db.name=this.value;put('settings',{id:'studio',name:this.value})"></label><h3>Theme</h3><div class="qa">${['light','dark',''].map(t=>`<button class="bt g" onclick="theme('${t}')">${t||'Auto'}</button>`).join('')}</div><h3>Customer QR code</h3><p class="mu">Customers scan this to open the details form on their phone.</p><div id="qr" style="background:#fff;padding:10px;display:inline-block;border-radius:12px"></div><p><small id="qu"></small></p><button class="bt g" onclick="logout()">Log out</button></div>`;
+Object.keys(E).forEach(k=>V[k]=V[k]||(()=>crud(k)));
+function render(){const t=T.find(x=>x[0]==st.tab);
+$('#app').innerHTML=`<nav class="side"><div class="br"><span>📸</span><div><b>${esc(db.name)}</b><small>Your Studio, Your Business, One Platform.</small></div></div>${T.map(x=>`<button class="${x[0]==st.tab?'on':''}" onclick="go('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join('')}</nav><main><h2>${t[1]} ${t[2]}</h2>${V[st.tab]()}</main>${st.m}`;if(st.tab=='set'&&window.QRCode)qr()}
+function go(k){st.tab=k;st.q='';st.del='';st.cf=0;render();scrollTo(0,0)}
+function x(){st.m='';render()}
+function rs(){if(st.cf){db=seed();save();st.cf=0}else st.cf=1;render()}
+function dv(id){db.shoots.find(s=>s.id==id).status='Delivered';save();render()}
+function dl(k,id){if(st.del==id){db[k]=db[k].filter(r=>r.id!=id);st.del='';save();render()}else{st.del=id;$('#lst').innerHTML=tbl(k)}}
+function op(k,id){const e=E[k],r=db[k].find(z=>z.id==id)||{};
+st.m=`<div class="ov" onclick="if(event.target==this)x()"><form class="md" onsubmit="sv(event,'${k}','${id||''}')"><h3>${id?'Edit':'Add'} ${e.t}</h3>${e.f.map(([n,l,t],i)=>{t=t||'text';const v=r[n]??(t=='date'&&n!='dob'&&n!='next'?today:'');let h;
+if(/^(sel|opt):/.test(t)){const s=t[0]=='s',c=t.slice(4),o=s?db[c].map(a=>[a.id,lb[c](a)]):c.split(',').map(a=>[a,a]);h=`<select name="${n}" ${s&&n!='ph'?'required':''}>${s?'<option value="">Choose…</option>':''}${o.map(a=>`<option value="${esc(a[0])}" ${a[0]==v?'selected':''}>${esc(a[1])}</option>`).join('')}</select>`}
+else h=`<input name="${n}" type="${t=='files'?'number':t}" value="${esc(v)}" ${i==0||n=='amt'||n=='price'?'required':''} ${/number|files/.test(t)?'min="0"':''}>${t=='files'?'<input type="file" multiple accept="image/*" onchange="this.form.photos.value=(+this.form.photos.value||0)+this.files.length">':''}`;
+return`<label>${l}${h}</label>`}).join('')}<div class="ac"><button type="button" class="bt g" onclick="x()">Cancel</button><button class="bt">Save</button></div></form></div>`;render()}
+function sv(ev,k,id){ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));
+if(id)Object.assign(db[k].find(z=>z.id==id),d);else{if(k=='shoots')d.no=Math.max(0,...db.shoots.map(s=>s.no||0))+1;db[k].push({id:uid(),...d})}
+save();st.m='';render()}
+function inv(id){const s=db.shoots.find(z=>z.id==id);
+st.m=`<div class="ov" onclick="if(event.target==this)x()"><div class="md"><h3>${iv(s)} · ${esc(db.name)}</h3><p>Customer: <b>${esc(C(s.cust))}</b><br>${esc(s.event)} on ${esc(s.date)}, ${esc(s.loc)}</p><table><tr><td>Package price</td><td>${R(s.price)}</td></tr><tr><td>Advance paid</td><td>${R(s.adv)}</td></tr>${db.payments.filter(p=>p.shoot==id).map(p=>`<tr><td>${esc(p.mode)} on ${esc(p.date)}</td><td>${R(p.amt)}</td></tr>`).join('')}<tr><th>Balance due</th><th>${R(balS(s))}</th></tr></table><div class="ac"><button class="bt g" onclick="x()">Close</button></div></div></div>`;render()}
+function sv(ev,k,id){ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));let r;
+if(id){r=db[k].find(z=>z.id==id);Object.assign(r,d)}else{if(k=='shoots')d.no=Math.max(0,...db.shoots.map(s=>s.no||0))+1;r={id:uid(),...d};db[k].push(r)}
+put(k,r);st.m='';render()}
+function dv(id){const s=db.shoots.find(z=>z.id==id);s.status='Delivered';put('shoots',s);render()}
+function dl(k,id){if(st.del==id){db[k]=db[k].filter(r=>r.id!=id);st.del='';api('/api/'+k+'/'+id,{method:'DELETE'}).catch(()=>0);render()}else{st.del=id;$('#lst').innerHTML=tbl(k)}}
+function login(){$('#app').innerHTML=`<div class="ov" style="position:static;min-height:100vh"><form class="md" onsubmit="dologin(event)"><h3>📸 ${esc(db.name)}</h3><label>Password<input type="password" name="p" required autofocus></label><p id="le" style="color:#e11d48;font-size:.85rem"></p><div class="ac"><button class="bt">Log in</button></div></form></div>`}
+async function dologin(ev){ev.preventDefault();const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:ev.target.p.value})});if(!r.ok)return $('#le').textContent='Wrong password. Try again.';try{localStorage.setItem(K+'k',(await r.json()).token)}catch(e){}load()}
+function logout(){try{localStorage.removeItem(K+'k')}catch(e){}login()}
+async function load(){try{db=await api('/api/all');render()}catch(e){if(e)console.error(e)}}
+function qr(){$('#qr').innerHTML='';const u=location.origin+'/join';new QRCode($('#qr'),{text:u,width:200,height:200});$('#qu').textContent=u}
+async function up(id,files){if(!files.length)return;const f=new FormData();[...files].forEach(x=>f.append('photos',x));try{await api('/api/shoots/'+id+'/photos',{method:'POST',body:f});load()}catch(e){e&&alert('Upload failed: '+e.message)}}
+V.deliv=()=>{const p=db.shoots.filter(s=>/Shot|Editing/.test(s.status)),L=s=>location.origin+'/g/'+s.token;
+return`<p class="mu">${p.length} pending · ${db.shoots.filter(s=>s.status=='Delivered').length} delivered. Upload edited photos, then send the private gallery link on WhatsApp.</p><div class="tw"><table><tr><th>Customer</th><th>Event</th><th>Photos</th><th>Upload</th><th>Send</th><th></th></tr>${p.map(s=>`<tr><td>${esc(C(s.cust))}</td><td>${esc(s.event)}</td><td>${s.n||0}</td><td><label class="bt sm" style="margin:0">📤 Add<input type="file" multiple accept="image/*" hidden onchange="up('${s.id}',this.files)"></label></td><td>${s.n?`<a class="bt sm" target="_blank" href="${esc(wa(s.cust,`Hi ${C(s.cust)}, your photos from ${db.name} are ready! View and download them here: ${L(s)}`))}">💬 WhatsApp</a>`:'<small>Upload first</small>'}</td><td><button class="bt g sm" onclick="dv('${s.id}')">Mark delivered</button></td></tr>`).join('')||'<tr><td>All photos are delivered.</td></tr>'}</table></div>`};
+tk()?load():login();
+setInterval(()=>{if(tk()&&!st.m&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))load()},30000);
+</script>
+</body>
+</html>
