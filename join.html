@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Share your details</title><meta name="theme-color" content="#0f1b3d">
+<style>
+:root{color-scheme:light dark;--bg:#f3f4fb;--cd:#fff;--tx:#141b3a;--bd:#d9dcef;--pu:#7c3aed}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1024;--cd:#141c3b;--tx:#eef0ff;--bd:#283261}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.4 system-ui,-apple-system,sans-serif}
+header{background:#0f1b3d;color:#fff;padding:26px 18px 34px;text-align:center}header b{display:block;font-size:1.35rem}header small{color:#c8c2f0}
+form,.ok{max-width:480px;margin:-18px auto 30px;background:var(--cd);border-radius:18px;padding:18px;box-shadow:0 2px 14px rgba(0,0,0,.15)}
+label{display:block;margin:12px 0;font-size:.9rem}input,select,textarea{width:100%;margin-top:5px;padding:14px;font:inherit;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx)}
+button{width:100%;padding:16px;border:0;border-radius:14px;background:var(--pu);color:#fff;font:inherit;font-weight:700;margin-top:8px}
+.er{color:#e11d48;min-height:1.2em}.ok{text-align:center;display:none;padding:34px 18px}.ok span{font-size:3rem}
+</style></head><body>
+<header><b id="s">Pratik Photo Studio</b><small>Your Studio, Your Business, One Platform.</small></header>
+<form id="f">
+<h3 style="margin:4px 0">Tell us about your shoot</h3>
+<label>Your name *<input name="name" required autocomplete="name"></label>
+<label>Mobile number *<input name="phone" type="tel" inputmode="numeric" required autocomplete="tel" placeholder="10 digits"></label>
+<label>WhatsApp number (if different)<input name="wa" type="tel" inputmode="numeric"></label>
+<label>Type of shoot<select name="event"><option>Wedding</option><option>Birthday</option><option>Event</option><option>Portrait</option><option>Pre-wedding</option><option>Other</option></select></label>
+<label>Shoot date<input name="date" type="date"></label>
+<label>Location<input name="loc" placeholder="Venue or city"></label>
+<label>About how many photos do you want?<input name="want" type="number" min="0" inputmode="numeric"></label>
+<label>Your birthday (optional)<input name="dob" type="date"></label>
+<label>Email (optional)<input name="email" type="email"></label>
+<label>Anything else we should know?<textarea name="note" rows="3"></textarea></label>
+<p class="er" id="e"></p><button id="b">Send my details</button>
+</form>
+<div class="ok" id="ok"><span>✅</span><h2>Thank you!</h2><p>We received your details and will contact you soon.</p></div>
+<script>
+const $=s=>document.querySelector(s);
+fetch('/api/studio').then(r=>r.json()).then(d=>{$('#s').textContent=d.name;document.title=d.name}).catch(()=>{});
+$('#f').onsubmit=async ev=>{ev.preventDefault();$('#b').disabled=true;$('#e').textContent='';
+try{const r=await fetch('/api/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(ev.target)))});
+if(!r.ok)throw new Error((await r.json()).error);$('#f').style.display='none';$('#ok').style.display='block'}
+catch(e){$('#e').textContent=e.message||'Something went wrong. Please try again.';$('#b').disabled=false}};
+</script></body></html>
